@@ -1,0 +1,665 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+    --navy:#09153F;
+    --navy-dark:#040B22;
+    --gold:#D4AF37;
+    --gold-light:#F6D36D;
+    --cream:#FFF8EE;
+    --white:#FFFFFF;
+    --text:#E9E9E9;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:var(--white);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,#1C3178 0%,#09153F 45%,#040B22 100%);
+
+    position:relative;
+}
+
+/* Background Glow */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    background:var(--gold);
+
+    border-radius:50%;
+
+    filter:blur(170px);
+
+    opacity:.12;
+
+    top:-180px;
+
+    right:-120px;
+}
+
+body::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    background:#FFD58F;
+
+    border-radius:50%;
+
+    filter:blur(150px);
+
+    opacity:.08;
+
+    bottom:-120px;
+
+    left:-120px;
+}
+
+.container{
+
+    position:relative;
+
+    z-index:10;
+
+    width:100%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+}
+/* ==========================================
+   Logo & Hero
+========================================== */
+
+.logo{
+
+    width:170px;
+
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid var(--gold);
+
+    background:#fff;
+
+    box-shadow:
+        0 0 25px rgba(212,175,55,.35),
+        0 10px 25px rgba(0,0,0,.35);
+
+    margin-bottom:18px;
+}
+
+h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:68px;
+
+    letter-spacing:4px;
+
+    color:var(--white);
+
+    margin-bottom:8px;
+
+    text-shadow:0 5px 18px rgba(0,0,0,.45);
+}
+
+h3{
+
+    font-size:28px;
+
+    font-weight:500;
+
+    color:var(--gold);
+
+    margin-bottom:12px;
+}
+
+.subtitle{
+
+    max-width:650px;
+
+    color:#D9D9D9;
+
+    line-height:1.7;
+
+    margin-bottom:40px;
+
+    font-size:18px;
+}
+
+/* ==========================================
+   Wheel
+========================================== */
+
+.wheel-wrapper{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    position:relative;
+}
+
+.pointer{
+
+    width:0;
+
+    height:0;
+
+    border-left:22px solid transparent;
+
+    border-right:22px solid transparent;
+
+    border-top:42px solid var(--gold);
+
+    margin-bottom:-10px;
+
+    z-index:50;
+
+    filter:drop-shadow(0 0 10px rgba(212,175,55,.55));
+}
+
+.wheel-container{
+
+    position:relative;
+
+    width:700px;
+
+    height:700px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+#wheelCanvas{
+
+    width:700px;
+
+    height:700px;
+
+    border-radius:50%;
+
+    background:var(--cream);
+
+    border:12px solid var(--gold);
+
+    box-shadow:
+        0 0 35px rgba(212,175,55,.35),
+        0 25px 60px rgba(0,0,0,.45);
+}
+
+/* ==========================================
+   Center Logo
+========================================== */
+
+.center-circle{
+
+    position:absolute;
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    background:var(--navy);
+
+    border:8px solid var(--gold);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:
+        0 0 20px rgba(212,175,55,.25),
+        0 10px 30px rgba(0,0,0,.45);
+
+    z-index:20;
+}
+
+.center-circle img{
+
+    width:110px;
+
+    height:110px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+}
+
+/* ==========================================
+   Spin Button
+========================================== */
+
+#spinBtn{
+
+    margin-top:35px;
+
+    padding:18px 65px;
+
+    border:none;
+
+    border-radius:60px;
+
+    background:linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold)
+    );
+
+    color:var(--navy);
+
+    font-size:20px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+        0 10px 25px rgba(212,175,55,.35);
+}
+
+#spinBtn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 18px 35px rgba(212,175,55,.45);
+}
+
+#spinBtn:active{
+
+    transform:scale(.97);
+}
+/* ==========================================
+   Winner Popup
+========================================== */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.75);
+
+    backdrop-filter:blur(8px);
+
+    z-index:999;
+}
+
+.hidden{
+
+    display:none;
+}
+
+.popup-card{
+
+    width:420px;
+
+    background:linear-gradient(
+        180deg,
+        #FFFFFF,
+        #FFF7E8
+    );
+
+    border:3px solid var(--gold);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    text-align:center;
+
+    color:#222;
+
+    animation:popupShow .35s ease;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.35);
+}
+
+.popup-card h2{
+
+    font-size:32px;
+
+    color:var(--navy);
+
+    margin-bottom:15px;
+}
+
+.popup-card h3{
+
+    color:var(--gold);
+
+    font-size:28px;
+
+    margin-top:20px;
+
+    margin-bottom:15px;
+}
+
+#winnerImage{
+
+    width:180px;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    border:4px solid var(--gold);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.2);
+}
+
+#closePopup{
+
+    margin-top:20px;
+
+    padding:14px 36px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold)
+    );
+
+    color:var(--navy);
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+#closePopup:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(212,175,55,.35);
+}
+
+/* ==========================================
+   Confetti Canvas
+========================================== */
+
+#confettiCanvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:998;
+}
+
+/* ==========================================
+   Animations
+========================================== */
+
+@keyframes popupShow{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.75);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+    }
+}
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:
+        0 0 20px rgba(212,175,55,.25);
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 45px rgba(212,175,55,.55);
+    }
+
+    100%{
+
+        box-shadow:
+        0 0 20px rgba(212,175,55,.25);
+    }
+}
+
+.logo{
+
+    animation:glow 3s infinite ease-in-out;
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:900px){
+
+    h1{
+
+        font-size:50px;
+    }
+
+    h3{
+
+        font-size:22px;
+    }
+
+    .subtitle{
+
+        font-size:16px;
+
+        padding:0 20px;
+    }
+
+    .wheel-container{
+
+        width:420px;
+
+        height:420px;
+    }
+
+    #wheelCanvas{
+
+        width:420px;
+
+        height:420px;
+    }
+
+    .center-circle{
+
+        width:120px;
+
+        height:120px;
+    }
+
+    .center-circle img{
+
+        width:80px;
+
+        height:80px;
+    }
+
+    .logo{
+
+        width:130px;
+
+        height:130px;
+    }
+
+    #spinBtn{
+
+        width:90%;
+
+        max-width:320px;
+
+        padding:16px 20px;
+
+        font-size:18px;
+    }
+
+    .popup-card{
+
+        width:90%;
+
+        padding:25px;
+    }
+
+    #winnerImage{
+
+        width:140px;
+
+        height:140px;
+    }
+}
+
+@media(max-width:500px){
+
+    h1{
+
+        font-size:38px;
+    }
+
+    h3{
+
+        font-size:18px;
+    }
+
+    .wheel-container{
+
+        width:320px;
+
+        height:320px;
+    }
+
+    #wheelCanvas{
+
+        width:320px;
+
+        height:320px;
+    }
+
+    .center-circle{
+
+        width:90px;
+
+        height:90px;
+    }
+
+    .center-circle img{
+
+        width:60px;
+
+        height:60px;
+    }
+
+    .pointer{
+
+        border-left:15px solid transparent;
+
+        border-right:15px solid transparent;
+
+        border-top:30px solid var(--gold);
+    }
+
+    #spinBtn{
+
+        font-size:16px;
+    }
+}

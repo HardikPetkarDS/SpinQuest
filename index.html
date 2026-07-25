@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VAYORA | Spin & Win</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background Glow -->
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+
+    <div class="container">
+
+        <!-- Logo -->
+        <img
+            src="assets/images/logo.jpeg"
+            class="logo"
+            alt="VAYORA Logo">
+
+        <!-- Heading -->
+
+        <h1>VAYORA</h1>
+
+        <h3>Spin & Win Luxury Rewards</h3>
+
+        <p class="subtitle">
+            Spin the wheel and discover your exclusive candle surprise.
+        </p>
+
+        <!-- Wheel Section -->
+
+        <div class="wheel-wrapper">
+
+            <!-- Pointer -->
+
+            <div class="pointer"></div>
+
+            <!-- Wheel -->
+
+            <div class="wheel-container">
+
+                <canvas
+                    id="wheelCanvas"
+                    width="700"
+                    height="700">
+                </canvas>
+
+                <!-- Center Logo -->
+
+                <div class="center-circle">
+
+                    <img
+                        src="assets/images/logo.jpeg"
+                        alt="Logo">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Spin Button -->
+
+        <button id="spinBtn">
+            🕯️ SPIN THE WHEEL
+        </button>
+
+    </div>
+
+    <!-- Winner Popup -->
+
+    <div id="popup" class="popup hidden">
+
+        <div class="popup-card">
+
+            <h2>🎉 Congratulations!</h2>
+
+            <img
+                id="winnerImage"
+                src=""
+                alt="Prize">
+
+            <h3 id="winnerText"></h3>
+
+            <button id="closePopup">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Confetti -->
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Scripts -->
+
+    <script src="js/prizes.js"></script>
+    <script src="js/wheel.js"></script>
+
+</body>
+
+</html>
